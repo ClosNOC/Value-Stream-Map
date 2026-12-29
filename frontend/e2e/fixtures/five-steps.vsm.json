@@ -1,0 +1,470 @@
+{
+  "format": "vsm-model",
+  "format_version": 1,
+  "name": "Five steps",
+  "value_stream": {
+    "name": "Generic value stream",
+    "kind": "CustomerFacing",
+    "request": "Customer request",
+    "deliverable": "Delivered item",
+    "customer": "Customer",
+    "champion": null,
+    "segment_of": null
+  },
+  "scope": null,
+  "graph": {
+    "calendar": {
+      "hours_per_day": 8.0,
+      "days_per_week": 5.0,
+      "note": null
+    },
+    "title_block": {
+      "organization": "Map Co",
+      "value_stream_name": "Test stream",
+      "demand_rate": null,
+      "champion": null,
+      "mapping_date": null
+    },
+    "settings": {
+      "block_count_warning_threshold": 30
+    },
+    "functions": [
+      {
+        "id": "fA",
+        "name": "Function A",
+        "is_support_function": false
+      },
+      {
+        "id": "fB",
+        "name": "Function B",
+        "is_support_function": false
+      },
+      {
+        "id": "fC",
+        "name": "Function C",
+        "is_support_function": false
+      },
+      {
+        "id": "fD",
+        "name": "Function D",
+        "is_support_function": false
+      },
+      {
+        "id": "fE",
+        "name": "Function E",
+        "is_support_function": false
+      }
+    ],
+    "unit_conversions": [],
+    "nodes": [
+      {
+        "id": "cust",
+        "name": "Customer",
+        "note": null,
+        "type": "Customer"
+      },
+      {
+        "id": "p1",
+        "name": "Step 1",
+        "note": null,
+        "type": "Activity",
+        "level": 1,
+        "sequence_number": null,
+        "function_id": "fA",
+        "performed_by": null,
+        "lead_time": {
+          "value": 2.0,
+          "unit": "day",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "process_time": {
+          "value": 20.0,
+          "unit": "min",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "percent_complete_accurate": {
+          "percent": 60.0,
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          }
+        },
+        "resource_count": 2,
+        "metric_origin": "Entered",
+        "split_mode": null,
+        "join_mode": null,
+        "unit_of_work": null,
+        "location": null
+      },
+      {
+        "id": "p2",
+        "name": "Step 2",
+        "note": null,
+        "type": "Activity",
+        "level": 1,
+        "sequence_number": null,
+        "function_id": "fB",
+        "performed_by": null,
+        "lead_time": {
+          "value": 1.0,
+          "unit": "day",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "process_time": {
+          "value": 15.0,
+          "unit": "min",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "percent_complete_accurate": {
+          "percent": 70.0,
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          }
+        },
+        "resource_count": 4,
+        "metric_origin": "Entered",
+        "split_mode": null,
+        "join_mode": null,
+        "unit_of_work": null,
+        "location": null
+      },
+      {
+        "id": "p3",
+        "name": "Step 3",
+        "note": null,
+        "type": "Activity",
+        "level": 1,
+        "sequence_number": null,
+        "function_id": "fC",
+        "performed_by": null,
+        "lead_time": {
+          "value": 6.0,
+          "unit": "day",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "process_time": {
+          "value": 90.0,
+          "unit": "min",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "percent_complete_accurate": {
+          "percent": 80.0,
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          }
+        },
+        "resource_count": 6,
+        "metric_origin": "Entered",
+        "split_mode": null,
+        "join_mode": null,
+        "unit_of_work": null,
+        "location": null
+      },
+      {
+        "id": "p4",
+        "name": "Step 4",
+        "note": null,
+        "type": "Activity",
+        "level": 1,
+        "sequence_number": null,
+        "function_id": "fD",
+        "performed_by": null,
+        "lead_time": {
+          "value": 1.5,
+          "unit": "day",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "process_time": {
+          "value": 45.0,
+          "unit": "min",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "percent_complete_accurate": {
+          "percent": 98.0,
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          }
+        },
+        "resource_count": 3,
+        "metric_origin": "Entered",
+        "split_mode": null,
+        "join_mode": null,
+        "unit_of_work": null,
+        "location": null
+      },
+      {
+        "id": "p5",
+        "name": "Step 5",
+        "note": null,
+        "type": "Activity",
+        "level": 1,
+        "sequence_number": null,
+        "function_id": "fE",
+        "performed_by": null,
+        "lead_time": {
+          "value": 1.5,
+          "unit": "day",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "process_time": {
+          "value": 30.0,
+          "unit": "min",
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          },
+          "minimum": null,
+          "maximum": null
+        },
+        "percent_complete_accurate": {
+          "percent": 96.0,
+          "provenance": {
+            "source": "TeamEstimate",
+            "observer": null,
+            "observed_on": null,
+            "note": null,
+            "derived_from": []
+          }
+        },
+        "resource_count": 5,
+        "metric_origin": "Entered",
+        "split_mode": null,
+        "join_mode": null,
+        "unit_of_work": null,
+        "location": null
+      },
+      {
+        "id": "it1",
+        "name": "System 1",
+        "note": null,
+        "type": "InformationSystem"
+      },
+      {
+        "id": "it2",
+        "name": "System 2",
+        "note": null,
+        "type": "InformationSystem"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-req",
+        "type": "WorkFlow",
+        "source": "cust",
+        "target": "p1",
+        "queue": {
+          "count": 2,
+          "unit_of_work": "item",
+          "wait_time": null,
+          "observed_on": null,
+          "note": null
+        },
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "e-p1-p2",
+        "type": "WorkFlow",
+        "source": "p1",
+        "target": "p2",
+        "queue": null,
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "e-p2-p3",
+        "type": "WorkFlow",
+        "source": "p2",
+        "target": "p3",
+        "queue": {
+          "count": 30,
+          "unit_of_work": "item",
+          "wait_time": null,
+          "observed_on": null,
+          "note": null
+        },
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "e-p3-p4",
+        "type": "WorkFlow",
+        "source": "p3",
+        "target": "p4",
+        "queue": {
+          "count": 12,
+          "unit_of_work": "item",
+          "wait_time": null,
+          "observed_on": null,
+          "note": null
+        },
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "e-p4-p5",
+        "type": "WorkFlow",
+        "source": "p4",
+        "target": "p5",
+        "queue": null,
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "e-del",
+        "type": "WorkFlow",
+        "source": "p5",
+        "target": "cust",
+        "queue": null,
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "i1",
+        "type": "InformationFlow",
+        "source": "p1",
+        "target": "it1",
+        "queue": null,
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "i2",
+        "type": "InformationFlow",
+        "source": "it1",
+        "target": "p2",
+        "queue": null,
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "i3",
+        "type": "InformationFlow",
+        "source": "p3",
+        "target": "it2",
+        "queue": null,
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      },
+      {
+        "id": "i4",
+        "type": "InformationFlow",
+        "source": "it2",
+        "target": "p5",
+        "queue": null,
+        "share": null,
+        "is_rework": false,
+        "medium": null,
+        "note": null
+      }
+    ]
+  }
+}

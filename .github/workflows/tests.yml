@@ -1,0 +1,35 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: uv sync --frozen --extra mcp
+        working-directory: backend
+      # The timing test needs a quiet computer.
+      - run: uv run --frozen --extra mcp pytest -k "not A11"
+        working-directory: backend
+      - run: uv run --frozen lint-imports
+        working-directory: backend
+      - run: npm ci --ignore-scripts && npm audit --omit=dev && npm run build && npm test
+        working-directory: frontend
+        shell: bash
+      - run: npx playwright install --with-deps chromium && npm run e2e
+        working-directory: frontend
+        shell: bash

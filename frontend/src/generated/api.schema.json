@@ -1,0 +1,2796 @@
+{
+  "$defs": {
+    "AcknowledgementInfo": {
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "user": {
+          "title": "User",
+          "type": "string"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "user",
+        "at"
+      ],
+      "title": "AcknowledgementInfo",
+      "type": "object"
+    },
+    "Activity": {
+      "additionalProperties": false,
+      "description": "A unit of work. At level 1 it is a process block of the value stream map.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "type": {
+          "const": "Activity",
+          "default": "Activity",
+          "title": "Type",
+          "type": "string"
+        },
+        "level": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "sequence_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence Number"
+        },
+        "function_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function Id"
+        },
+        "performed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Performed By"
+        },
+        "lead_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasuredDuration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "process_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasuredDuration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "percent_complete_accurate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasuredPercent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "resource_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource Count"
+        },
+        "metric_origin": {
+          "$ref": "#/$defs/MetricOrigin",
+          "default": "Entered"
+        },
+        "split_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SplitMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "join_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JoinMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit_of_work": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Of Work"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "step_kind": {
+          "$ref": "#/$defs/StepKind",
+          "default": "Work"
+        },
+        "control": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Control"
+        },
+        "risk": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk"
+        },
+        "risk_level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RiskLevel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "throughput_limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DemandRate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fixed_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FixedTime"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueTime"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Activity",
+      "type": "object"
+    },
+    "ActivityValues": {
+      "description": "Effective metric values of one activity: entered, or rolled up from its children.",
+      "properties": {
+        "activity_id": {
+          "title": "Activity Id",
+          "type": "string"
+        },
+        "rolled_up": {
+          "title": "Rolled Up",
+          "type": "boolean"
+        },
+        "lead_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shown"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shown"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "percent_complete_accurate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shown"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "activity_id",
+        "rolled_up",
+        "lead_time",
+        "process_time",
+        "percent_complete_accurate"
+      ],
+      "title": "ActivityValues",
+      "type": "object"
+    },
+    "AddEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "add_edge",
+          "title": "Op",
+          "type": "string"
+        },
+        "edge": {
+          "additionalProperties": true,
+          "title": "Edge",
+          "type": "object"
+        }
+      },
+      "required": [
+        "op",
+        "edge"
+      ],
+      "title": "AddEdge",
+      "type": "object"
+    },
+    "AddNode": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "add_node",
+          "title": "Op",
+          "type": "string"
+        },
+        "node": {
+          "additionalProperties": true,
+          "title": "Node",
+          "type": "object"
+        }
+      },
+      "required": [
+        "op",
+        "node"
+      ],
+      "title": "AddNode",
+      "type": "object"
+    },
+    "AnalysisView": {
+      "properties": {
+        "engine_version": {
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "calendar": {
+          "$ref": "#/$defs/Calendar"
+        },
+        "structure": {
+          "title": "Structure",
+          "type": "string"
+        },
+        "rework_present": {
+          "title": "Rework Present",
+          "type": "boolean"
+        },
+        "source_metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricResult"
+          },
+          "title": "Source Metrics",
+          "type": "array"
+        },
+        "extension_metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricResult"
+          },
+          "title": "Extension Metrics",
+          "type": "array"
+        },
+        "activity_metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricResult"
+          },
+          "title": "Activity Metrics",
+          "type": "array"
+        },
+        "activity_values": {
+          "items": {
+            "$ref": "#/$defs/ActivityValues"
+          },
+          "title": "Activity Values",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/IssueView"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "engine_version",
+        "calendar",
+        "structure",
+        "rework_present",
+        "source_metrics",
+        "extension_metrics",
+        "activity_metrics",
+        "activity_values",
+        "issues"
+      ],
+      "title": "AnalysisView",
+      "type": "object"
+    },
+    "Annotation": {
+      "additionalProperties": false,
+      "description": "A callout. Kind Improvement is the future-state burst of Figure 1.4.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "type": {
+          "const": "Annotation",
+          "default": "Annotation",
+          "title": "Type",
+          "type": "string"
+        },
+        "kind": {
+          "default": "Note",
+          "enum": [
+            "Improvement",
+            "Note"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Annotation",
+      "type": "object"
+    },
+    "Boundary": {
+      "additionalProperties": false,
+      "description": "Something the team is not authorized to change [CH2 p.7-8].",
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/BoundaryCategory"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "statement"
+      ],
+      "title": "Boundary",
+      "type": "object"
+    },
+    "BoundaryCategory": {
+      "enum": [
+        "Financial",
+        "Systems",
+        "CustomerOrMarket",
+        "StaffingOrOrganizational",
+        "Physical",
+        "Policy"
+      ],
+      "title": "BoundaryCategory",
+      "type": "string"
+    },
+    "Calendar": {
+      "additionalProperties": false,
+      "description": "Working-time calendar used to convert between units (SR-29).\n\nThe default of 8 hours per day is tagged F: it reproduces Figures 1.2 and\n1.4, and no supplied text states it.",
+      "properties": {
+        "hours_per_day": {
+          "default": 8.0,
+          "exclusiveMinimum": 0,
+          "maximum": 24,
+          "title": "Hours Per Day",
+          "type": "number"
+        },
+        "days_per_week": {
+          "default": 5.0,
+          "exclusiveMinimum": 0,
+          "maximum": 7,
+          "title": "Days Per Week",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "Calendar",
+      "type": "object"
+    },
+    "Carrier": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "approved": {
+          "default": false,
+          "title": "Approved",
+          "type": "boolean"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "example": {
+          "default": false,
+          "title": "Example",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Carrier",
+      "type": "object"
+    },
+    "CarrierBook": {
+      "additionalProperties": false,
+      "properties": {
+        "organization": {
+          "default": "",
+          "title": "Organization",
+          "type": "string"
+        },
+        "carriers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Carrier"
+          },
+          "maxItems": 1000,
+          "title": "Carriers",
+          "type": "array"
+        },
+        "routes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Route"
+          },
+          "maxItems": 1000,
+          "title": "Routes",
+          "type": "array"
+        },
+        "rates": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Rate"
+          },
+          "maxItems": 20000,
+          "title": "Rates",
+          "type": "array"
+        }
+      },
+      "title": "CarrierBook",
+      "type": "object"
+    },
+    "CharterScope": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "default": "Full"
+        },
+        "parent_value_stream": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Value Stream"
+        },
+        "included_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Included Conditions",
+          "type": "array"
+        },
+        "excluded_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Conditions",
+          "type": "array"
+        },
+        "selection_criteria": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selection Criteria"
+        },
+        "demand_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DemandRate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "trigger": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Trigger"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "first_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Step"
+        },
+        "last_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Step"
+        },
+        "boundaries": {
+          "items": {
+            "$ref": "#/$defs/Boundary"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        },
+        "improvement_time_frame_months": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Improvement Time Frame Months"
+        },
+        "target_conditions": {
+          "items": {
+            "$ref": "#/$defs/TargetCondition"
+          },
+          "title": "Target Conditions",
+          "type": "array"
+        }
+      },
+      "title": "CharterScope",
+      "type": "object"
+    },
+    "Coverage": {
+      "enum": [
+        "Full",
+        "Segment",
+        "Extended"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "Customer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "type": {
+          "const": "Customer",
+          "default": "Customer",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Customer",
+      "type": "object"
+    },
+    "DemandRate": {
+      "additionalProperties": false,
+      "description": "Volume of incoming work per period [CH2 p.7]. Unit of work and period are mandatory (S2).",
+      "properties": {
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "number"
+        },
+        "unit_of_work": {
+          "minLength": 1,
+          "title": "Unit Of Work",
+          "type": "string"
+        },
+        "period": {
+          "$ref": "#/$defs/Period"
+        },
+        "variation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DemandVariation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "quantity",
+        "unit_of_work",
+        "period"
+      ],
+      "title": "DemandRate",
+      "type": "object"
+    },
+    "DemandVariation": {
+      "enum": [
+        "Regular",
+        "Erratic"
+      ],
+      "title": "DemandVariation",
+      "type": "string"
+    },
+    "Direction": {
+      "enum": [
+        "Reduce",
+        "Increase"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "Duration": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/TimeUnit"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Duration",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/EdgeType"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "queue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Queue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "share": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Share"
+        },
+        "is_rework": {
+          "default": false,
+          "title": "Is Rework",
+          "type": "boolean"
+        },
+        "medium": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Medium"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "EdgeType": {
+      "enum": [
+        "WorkFlow",
+        "MaterialFlow",
+        "InformationFlow",
+        "Contains"
+      ],
+      "title": "EdgeType",
+      "type": "string"
+    },
+    "ExchangeDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "pattern": "^vsm-model$",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "maximum": 1,
+          "minimum": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "value_stream": {
+          "$ref": "#/$defs/ValueStream"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CharterScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "graph": {
+          "$ref": "#/$defs/ModelGraph"
+        }
+      },
+      "required": [
+        "format",
+        "format_version",
+        "name",
+        "value_stream",
+        "graph"
+      ],
+      "title": "ExchangeDocument",
+      "type": "object"
+    },
+    "Explanation": {
+      "properties": {
+        "formula_id": {
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula": {
+          "title": "Formula",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Input"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "formula_id",
+        "formula",
+        "inputs",
+        "assumptions"
+      ],
+      "title": "Explanation",
+      "type": "object"
+    },
+    "ExternalParty": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "type": {
+          "const": "ExternalParty",
+          "default": "ExternalParty",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "ExternalParty",
+      "type": "object"
+    },
+    "FixedTime": {
+      "additionalProperties": false,
+      "description": "Time of a step that has to stay, such as a required inspection or a drying time (X).",
+      "properties": {
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Duration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "title": "FixedTime",
+      "type": "object"
+    },
+    "Improves": {
+      "additionalProperties": false,
+      "description": "Marks a map as the improved (future-state) design of another map (X).\n\nThe current map is found by its id, or, when the id is unknown here (after an import),\nby its name among the maps of the same company.",
+      "properties": {
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Id"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Improves",
+      "type": "object"
+    },
+    "InformationSystem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "type": {
+          "const": "InformationSystem",
+          "default": "InformationSystem",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "InformationSystem",
+      "type": "object"
+    },
+    "Input": {
+      "properties": {
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "attribute": {
+          "title": "Attribute",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "kind": {
+          "$ref": "#/$defs/ResultKind"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "entity_id",
+        "attribute",
+        "value",
+        "unit",
+        "kind"
+      ],
+      "title": "Input",
+      "type": "object"
+    },
+    "IssueView": {
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "tag": {
+          "title": "Tag",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Citation"
+        },
+        "spec": {
+          "title": "Spec",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "entity_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Ids",
+          "type": "array"
+        },
+        "acknowledgement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AcknowledgementInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rule_id",
+        "title",
+        "severity",
+        "tag",
+        "citation",
+        "spec",
+        "message",
+        "entity_ids"
+      ],
+      "title": "IssueView",
+      "type": "object"
+    },
+    "JoinMode": {
+      "enum": [
+        "All",
+        "Any"
+      ],
+      "title": "JoinMode",
+      "type": "string"
+    },
+    "MeasuredDuration": {
+      "additionalProperties": false,
+      "description": "A duration entered by people: kind Observed, with provenance and an optional range.",
+      "properties": {
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/TimeUnit"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "MeasuredDuration",
+      "type": "object"
+    },
+    "MeasuredPercent": {
+      "additionalProperties": false,
+      "description": "A percentage entered by people, 0 to 100 (used for %C&A).",
+      "properties": {
+        "percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Percent",
+          "type": "number"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "required": [
+        "percent"
+      ],
+      "title": "MeasuredPercent",
+      "type": "object"
+    },
+    "Medium": {
+      "enum": [
+        "Manual",
+        "Electronic"
+      ],
+      "title": "Medium",
+      "type": "string"
+    },
+    "MetricOrigin": {
+      "enum": [
+        "Entered",
+        "RolledUpFromChildren"
+      ],
+      "title": "MetricOrigin",
+      "type": "string"
+    },
+    "MetricResult": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "tag": {
+          "title": "Tag",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Citation"
+        },
+        "spec": {
+          "title": "Spec",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ResultKind",
+          "default": "Calculated"
+        },
+        "graph_derived": {
+          "default": false,
+          "title": "Graph Derived",
+          "type": "boolean"
+        },
+        "scope_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Id"
+        },
+        "state": {
+          "$ref": "#/$defs/ResultState"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "display": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "entity_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Ids",
+          "type": "array"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Explanation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "tag",
+        "citation",
+        "spec",
+        "state"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "ModelGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "calendar": {
+          "$ref": "#/$defs/Calendar"
+        },
+        "title_block": {
+          "$ref": "#/$defs/TitleBlock"
+        },
+        "settings": {
+          "$ref": "#/$defs/ModelSettings"
+        },
+        "functions": {
+          "items": {
+            "$ref": "#/$defs/OrganizationalFunction"
+          },
+          "maxItems": 500,
+          "title": "Functions",
+          "type": "array"
+        },
+        "unit_conversions": {
+          "items": {
+            "$ref": "#/$defs/UnitConversion"
+          },
+          "maxItems": 500,
+          "title": "Unit Conversions",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "Activity": "#/$defs/Activity",
+                "Annotation": "#/$defs/Annotation",
+                "Customer": "#/$defs/Customer",
+                "ExternalParty": "#/$defs/ExternalParty",
+                "InformationSystem": "#/$defs/InformationSystem"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Customer"
+              },
+              {
+                "$ref": "#/$defs/ExternalParty"
+              },
+              {
+                "$ref": "#/$defs/InformationSystem"
+              },
+              {
+                "$ref": "#/$defs/Annotation"
+              },
+              {
+                "$ref": "#/$defs/Activity"
+              }
+            ]
+          },
+          "maxItems": 1000,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "maxItems": 3000,
+          "title": "Edges",
+          "type": "array"
+        },
+        "improves": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Improves"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ModelGraph",
+      "type": "object"
+    },
+    "ModelSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "block_count_warning_threshold": {
+          "default": 30,
+          "minimum": 1,
+          "title": "Block Count Warning Threshold",
+          "type": "integer"
+        }
+      },
+      "title": "ModelSettings",
+      "type": "object"
+    },
+    "NewModel": {
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "value_stream": {
+          "$ref": "#/$defs/ValueStream"
+        },
+        "organization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organization"
+        },
+        "place_customer": {
+          "default": false,
+          "title": "Place Customer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "value_stream"
+      ],
+      "title": "NewModel",
+      "type": "object"
+    },
+    "Operations": {
+      "properties": {
+        "operations": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "add_edge": "#/$defs/AddEdge",
+                "add_node": "#/$defs/AddNode",
+                "remove_edge": "#/$defs/RemoveEdge",
+                "remove_node": "#/$defs/RemoveNode",
+                "replace_graph": "#/$defs/ReplaceGraph",
+                "set_header": "#/$defs/SetHeader",
+                "set_scope": "#/$defs/SetScope",
+                "update_edge": "#/$defs/UpdateEdge",
+                "update_node": "#/$defs/UpdateNode"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/AddNode"
+              },
+              {
+                "$ref": "#/$defs/UpdateNode"
+              },
+              {
+                "$ref": "#/$defs/RemoveNode"
+              },
+              {
+                "$ref": "#/$defs/AddEdge"
+              },
+              {
+                "$ref": "#/$defs/UpdateEdge"
+              },
+              {
+                "$ref": "#/$defs/RemoveEdge"
+              },
+              {
+                "$ref": "#/$defs/SetHeader"
+              },
+              {
+                "$ref": "#/$defs/SetScope"
+              },
+              {
+                "$ref": "#/$defs/ReplaceGraph"
+              }
+            ]
+          },
+          "title": "Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "operations"
+      ],
+      "title": "Operations",
+      "type": "object"
+    },
+    "OrganizationalFunction": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "is_support_function": {
+          "default": false,
+          "title": "Is Support Function",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "OrganizationalFunction",
+      "type": "object"
+    },
+    "Period": {
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year"
+      ],
+      "title": "Period",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Source",
+          "default": "TeamEstimate"
+        },
+        "observer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observer"
+        },
+        "observed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed On"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "derived_from": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Derived From",
+          "type": "array"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Queue": {
+      "additionalProperties": false,
+      "description": "Items waiting at a hand-off. Count and wait time are each optional (sample finding 1).",
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "unit_of_work": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Of Work"
+        },
+        "wait_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Duration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "observed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed On"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "Queue",
+      "type": "object"
+    },
+    "Rate": {
+      "additionalProperties": false,
+      "properties": {
+        "carrier_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Carrier Id",
+          "type": "string"
+        },
+        "route_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Route Id",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Amount"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "carrier_id",
+        "route_id",
+        "amount"
+      ],
+      "title": "Rate",
+      "type": "object"
+    },
+    "RemoveEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "remove_edge",
+          "title": "Op",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "id"
+      ],
+      "title": "RemoveEdge",
+      "type": "object"
+    },
+    "RemoveNode": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "remove_node",
+          "title": "Op",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "id"
+      ],
+      "title": "RemoveNode",
+      "type": "object"
+    },
+    "ReplaceGraph": {
+      "additionalProperties": false,
+      "description": "Replace the whole content of the draft. Used by undo and redo.",
+      "properties": {
+        "op": {
+          "const": "replace_graph",
+          "title": "Op",
+          "type": "string"
+        },
+        "graph": {
+          "additionalProperties": true,
+          "title": "Graph",
+          "type": "object"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        }
+      },
+      "required": [
+        "op",
+        "graph"
+      ],
+      "title": "ReplaceGraph",
+      "type": "object"
+    },
+    "ResultKind": {
+      "enum": [
+        "Observed",
+        "Calculated",
+        "Simulated",
+        "Interpreted"
+      ],
+      "title": "ResultKind",
+      "type": "string"
+    },
+    "ResultState": {
+      "enum": [
+        "value",
+        "incomplete",
+        "notComputable"
+      ],
+      "title": "ResultState",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "currency": {
+          "default": "CAD",
+          "enum": [
+            "CAD",
+            "USD"
+          ],
+          "title": "Currency",
+          "type": "string"
+        },
+        "example": {
+          "default": false,
+          "title": "Example",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "SetHeader": {
+      "additionalProperties": false,
+      "description": "Calendar, title block, settings, functions and unit conversions.",
+      "properties": {
+        "op": {
+          "const": "set_header",
+          "title": "Op",
+          "type": "string"
+        },
+        "calendar": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calendar"
+        },
+        "title_block": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Block"
+        },
+        "settings": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Settings"
+        },
+        "functions": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Functions"
+        },
+        "unit_conversions": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Conversions"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "SetHeader",
+      "type": "object"
+    },
+    "SetScope": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "set_scope",
+          "title": "Op",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scope"
+        }
+      },
+      "required": [
+        "op",
+        "scope"
+      ],
+      "title": "SetScope",
+      "type": "object"
+    },
+    "Shown": {
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "display": {
+          "title": "Display",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "display"
+      ],
+      "title": "Shown",
+      "type": "object"
+    },
+    "Source": {
+      "description": "Where an entered value came from (SR-13; sample finding 4).",
+      "enum": [
+        "DirectObservation",
+        "SystemData",
+        "TeamEstimate",
+        "Assumption",
+        "Derived"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "SplitMode": {
+      "enum": [
+        "All",
+        "OneOf"
+      ],
+      "title": "SplitMode",
+      "type": "string"
+    },
+    "StepKind": {
+      "description": "What kind of step an activity is, for drawing it the way it is drawn by hand (X).\n\nWork is a process box. Stock is material or work sitting and waiting (the inventory\ntriangle). Transport is a move between places (the truck). The kind changes how the\nstep is drawn; it does not change any calculation.",
+      "enum": [
+        "Work",
+        "Stock",
+        "Transport"
+      ],
+      "title": "StepKind",
+      "type": "string"
+    },
+    "TargetCondition": {
+      "additionalProperties": false,
+      "description": "'Reduce or increase a defined metric from X to Y (Z% improvement)' [FIG 2.2].",
+      "properties": {
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "percent_improvement": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent Improvement"
+        }
+      },
+      "required": [
+        "metric",
+        "unit",
+        "direction"
+      ],
+      "title": "TargetCondition",
+      "type": "object"
+    },
+    "TimeUnit": {
+      "enum": [
+        "min",
+        "h",
+        "day"
+      ],
+      "title": "TimeUnit",
+      "type": "string"
+    },
+    "TitleBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "organization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organization"
+        },
+        "value_stream_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Stream Name"
+        },
+        "demand_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DemandRate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "champion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Champion"
+        },
+        "mapping_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping Date"
+        }
+      },
+      "title": "TitleBlock",
+      "type": "object"
+    },
+    "Trigger": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/TriggerKind",
+          "default": "CustomerDecision"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "title": "Trigger",
+      "type": "object"
+    },
+    "TriggerKind": {
+      "enum": [
+        "CustomerDecision",
+        "ExternalOccurrence",
+        "ScheduledActivity",
+        "Other"
+      ],
+      "title": "TriggerKind",
+      "type": "string"
+    },
+    "UnitConversion": {
+      "additionalProperties": false,
+      "properties": {
+        "from_unit": {
+          "minLength": 1,
+          "title": "From Unit",
+          "type": "string"
+        },
+        "to_unit": {
+          "minLength": 1,
+          "title": "To Unit",
+          "type": "string"
+        },
+        "factor": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Factor"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "required": [
+        "from_unit",
+        "to_unit"
+      ],
+      "title": "UnitConversion",
+      "type": "object"
+    },
+    "UpdateEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "update_edge",
+          "title": "Op",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "changes": {
+          "additionalProperties": true,
+          "title": "Changes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "changes"
+      ],
+      "title": "UpdateEdge",
+      "type": "object"
+    },
+    "UpdateNode": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "update_node",
+          "title": "Op",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "changes": {
+          "additionalProperties": true,
+          "title": "Changes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "changes"
+      ],
+      "title": "UpdateNode",
+      "type": "object"
+    },
+    "ValueStream": {
+      "additionalProperties": false,
+      "description": "A request and a deliverable define a value stream [CH1 p.2] (invariant V1).",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ValueStreamKind",
+          "default": "CustomerFacing"
+        },
+        "request": {
+          "minLength": 1,
+          "title": "Request",
+          "type": "string"
+        },
+        "deliverable": {
+          "minLength": 1,
+          "title": "Deliverable",
+          "type": "string"
+        },
+        "customer": {
+          "minLength": 1,
+          "title": "Customer",
+          "type": "string"
+        },
+        "champion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Champion"
+        },
+        "segment_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segment Of"
+        }
+      },
+      "required": [
+        "name",
+        "request",
+        "deliverable",
+        "customer"
+      ],
+      "title": "ValueStream",
+      "type": "object"
+    },
+    "ValueStreamKind": {
+      "enum": [
+        "CustomerFacing",
+        "ValueEnabling"
+      ],
+      "title": "ValueStreamKind",
+      "type": "string"
+    },
+    "ValueTime": {
+      "additionalProperties": false,
+      "description": "The working time of a step that adds value for the customer, as a person judged it (X).",
+      "properties": {
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Duration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ValueTime",
+      "type": "object"
+    },
+    "VersionBundle": {
+      "description": "A version with everything the workspace shows for it.",
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/VersionInfo"
+        },
+        "edited_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Edited From"
+        },
+        "graph": {
+          "$ref": "#/$defs/ModelGraph"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CharterScope"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "analysis": {
+          "$ref": "#/$defs/AnalysisView"
+        },
+        "targets": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "views": {
+          "additionalProperties": true,
+          "title": "Views",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "graph",
+        "scope",
+        "analysis",
+        "targets",
+        "views"
+      ],
+      "title": "VersionBundle",
+      "type": "object"
+    },
+    "VersionInfo": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Id"
+        },
+        "created_by": {
+          "title": "Created By",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published At"
+        },
+        "archived": {
+          "default": false,
+          "title": "Archived",
+          "type": "boolean"
+        },
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "model_id",
+        "number",
+        "status",
+        "parent_id",
+        "created_by",
+        "created_at",
+        "published_at",
+        "fingerprint"
+      ],
+      "title": "VersionInfo",
+      "type": "object"
+    }
+  },
+  "description": "Root type: one field per type the front end needs.",
+  "properties": {
+    "bundle": {
+      "$ref": "#/$defs/VersionBundle"
+    },
+    "operations": {
+      "$ref": "#/$defs/Operations"
+    },
+    "new_model": {
+      "$ref": "#/$defs/NewModel"
+    },
+    "document": {
+      "$ref": "#/$defs/ExchangeDocument"
+    },
+    "carriers": {
+      "$ref": "#/$defs/CarrierBook"
+    }
+  },
+  "required": [
+    "bundle",
+    "operations",
+    "new_model",
+    "document",
+    "carriers"
+  ],
+  "title": "Api",
+  "type": "object"
+}

@@ -1,0 +1,181 @@
+{
+ "format": "vsm-company",
+ "format_version": 1,
+ "name": "Test Co",
+ "streams": [
+  {
+   "key": "a",
+   "document": {
+    "format": "vsm-model",
+    "format_version": 1,
+    "name": "Stream A",
+    "value_stream": {
+     "name": "Stream A",
+     "request": "A request",
+     "deliverable": "A result",
+     "customer": "Customer"
+    },
+    "graph": {
+     "title_block": {
+      "organization": "Test Co"
+     },
+     "nodes": [
+      {
+       "id": "c",
+       "type": "Customer",
+       "name": "Customer"
+      },
+      {
+       "id": "s1",
+       "type": "Activity",
+       "name": "Step A1",
+       "lead_time": {
+        "value": 1,
+        "unit": "h"
+       },
+       "process_time": {
+        "value": 30,
+        "unit": "min"
+       }
+      },
+      {
+       "id": "s2",
+       "type": "Activity",
+       "name": "Step A2",
+       "lead_time": {
+        "value": 2,
+        "unit": "h"
+       },
+       "process_time": {
+        "value": 30,
+        "unit": "min"
+       }
+      },
+      {
+       "id": "sys",
+       "type": "InformationSystem",
+       "name": "Shared system"
+      }
+     ],
+     "edges": [
+      {
+       "id": "e0",
+       "type": "WorkFlow",
+       "source": "c",
+       "target": "s1"
+      },
+      {
+       "id": "e1",
+       "type": "WorkFlow",
+       "source": "s1",
+       "target": "s2"
+      },
+      {
+       "id": "e2",
+       "type": "WorkFlow",
+       "source": "s2",
+       "target": "c"
+      },
+      {
+       "id": "e3",
+       "type": "InformationFlow",
+       "source": "s1",
+       "target": "sys"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "b",
+   "document": {
+    "format": "vsm-model",
+    "format_version": 1,
+    "name": "Stream B",
+    "value_stream": {
+     "name": "Stream B",
+     "request": "A request",
+     "deliverable": "A result",
+     "customer": "Customer"
+    },
+    "graph": {
+     "title_block": {
+      "organization": "Test Co"
+     },
+     "nodes": [
+      {
+       "id": "c",
+       "type": "Customer",
+       "name": "Customer"
+      },
+      {
+       "id": "s1",
+       "type": "Activity",
+       "name": "Step B1",
+       "lead_time": {
+        "value": 1,
+        "unit": "h"
+       },
+       "process_time": {
+        "value": 30,
+        "unit": "min"
+       }
+      },
+      {
+       "id": "s2",
+       "type": "Activity",
+       "name": "Step B2",
+       "lead_time": {
+        "value": 2,
+        "unit": "h"
+       },
+       "process_time": {
+        "value": 30,
+        "unit": "min"
+       }
+      },
+      {
+       "id": "sys",
+       "type": "InformationSystem",
+       "name": "Shared system"
+      }
+     ],
+     "edges": [
+      {
+       "id": "e0",
+       "type": "WorkFlow",
+       "source": "c",
+       "target": "s1"
+      },
+      {
+       "id": "e1",
+       "type": "WorkFlow",
+       "source": "s1",
+       "target": "s2"
+      },
+      {
+       "id": "e2",
+       "type": "WorkFlow",
+       "source": "s2",
+       "target": "c"
+      },
+      {
+       "id": "e3",
+       "type": "InformationFlow",
+       "source": "s1",
+       "target": "sys"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "from_key": "a",
+   "to_key": "b",
+   "kind": "Triggers",
+   "description": "A starts B"
+  }
+ ]
+}
